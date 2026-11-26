@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DEGY CUP | Tazas personalizadas en Ecuador</title>
+  <meta name="description" content="Tazas personalizadas a tu gusto en Ecuador: anime, K-pop, parejas, fútbol, fotos y nombres. Pide la tuya por WhatsApp.">
+  <meta name="theme-color" content="#0cc0d8">
+
+  <!-- Vista previa al compartir el enlace -->
+  <meta property="og:title" content="DEGY CUP | Tu taza, tu diseño, tu estilo">
+  <meta property="og:description" content="Tazas personalizadas en Ecuador. Pide la tuya por WhatsApp.">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="imagenes/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="fuentes.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="saltar" href="#catalogo">Ir al catálogo</a>
+
+  <!-- ============ ENCABEZADO ============ -->
+  <header class="encabezado">
+    <div class="contenedor encabezado__fila">
+      <a class="marca" href="#inicio" aria-label="DEGY CUP, ir al inicio">
+        <img src="imagenes/logo.svg" alt="" width="60" height="60">
+        <span>DEGY CUP</span>
+      </a>
+
+      <nav class="menu" id="menu" aria-label="Menú principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#personaliza">Personaliza</a>
+        <a href="#promociones">Promociones</a>
+        <a href="#como-comprar">Cómo comprar</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="encabezado__acciones">
+        <button class="icono-boton" id="abrirCarrito" type="button" aria-label="Abrir carrito">
+          <svg><use href="#i-carrito"/></svg>
+          <span class="contador" id="contadorCarrito" hidden>0</span>
+        </button>
+        <button class="icono-boton menu-boton" id="abrirMenu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+          <svg class="i-abrir"><use href="#i-menu"/></svg>
+          <svg class="i-cerrar"><use href="#i-cerrar"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ INICIO / BANNER ============ -->
+    <section class="portada" id="inicio">
+      <div class="contenedor portada__rejilla">
+        <div class="portada__texto">
+          <h1>Tu taza, tu diseño, tu estilo</h1>
+          <p>Tazas personalizadas con la foto, el nombre o el diseño que tú quieras. Un regalo único para cualquier ocasión.</p>
+          <div class="botones">
+            <a class="boton boton--oscuro boton--grande" href="#personaliza">Personaliza tu taza</a>
+            <a class="boton boton--blanco boton--grande" href="#catalogo">Ver catálogo</a>
+          </div>
+          <p class="portada__nota">Hacemos pedidos en Ecuador por WhatsApp.</p>
+        </div>
+
+        <figure class="portada__foto">
+          <img id="fotoPortada" src="imagenes/portada.webp" alt="Tres tazas personalizadas: diseño japonés, foto con nombre y camiseta de fútbol" width="1116" height="730" fetchpriority="high">
+          <!-- El precio se cambia en datos/config.js -->
+          <div class="sello" aria-label="Precio de la taza personalizada">
+            <strong data-precio-base>$6</strong>
+            <span data-texto-envio>+ envío</span>
+          </div>
+          <figcaption id="notaPortada">Imagen de ejemplo</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ PRODUCTOS DESTACADOS ============ -->
+    <section class="seccion" id="destacados">
+      <div class="contenedor">
+        <div class="titulo-fila">
+          <h2>Diseños destacados</h2>
+          <a class="enlace" href="#catalogo">Ver todos</a>
+        </div>
+        <div class="carrusel" id="listaDestacados"></div>
+      </div>
+    </section>
+
+    <!-- ============ PROMOCIONES ============ -->
+    <section class="seccion seccion--oscura" id="promociones">
+      <div class="contenedor">
+        <h2>Promociones y ofertas</h2>
+        <p class="intro">Precios en dólares. Confirmamos disponibilidad y costo de envío por WhatsApp.</p>
+        <div class="promos" id="listaPromos"></div>
+
+        <div class="mayor">
+          <div>
+            <h3>Precios por mayor</h3>
+            <p>Tazas sublimadas. Mientras más pides, menos pagas por cada una.</p>
+          </div>
+          <ul class="mayor__lista" id="tablaMayor"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CATÁLOGO ============ -->
+    <section class="seccion" id="catalogo">
+      <div class="contenedor">
+        <h2>Catálogo de tazas</h2>
+        <p class="intro">Son diseños de ejemplo para inspirarte: las imágenes son referenciales y cada taza se hace con tus datos y fotos.</p>
+
+        <div class="buscador">
+          <svg aria-hidden="true"><use href="#i-buscar"/></svg>
+          <input type="search" id="buscador" placeholder="Buscar: anime, pareja, fútbol..." aria-label="Buscar diseños" autocomplete="off">
+        </div>
+
+        <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoría"></div>
+        <p class="resultado" id="resultado" role="status"></p>
+        <div class="productos" id="listaProductos"></div>
+
+        <div class="vacio" id="sinResultados" hidden>
+          <h3>No encontramos ese diseño</h3>
+          <p>Igual podemos hacerlo: envíanos tu idea o limpia la búsqueda.</p>
+          <div class="botones botones--centro">
+            <a class="boton boton--wa" id="pedirBusqueda" href="#contacto" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Pedir mi idea</a>
+            <button class="boton boton--borde" id="limpiarBusqueda" type="button">Limpiar búsqueda</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PERSONALIZADOR ============ -->
+    <section class="seccion seccion--celeste" id="personaliza">
+      <div class="contenedor">
+        <h2>Personaliza tu taza</h2>
+        <p class="intro">Arma una vista previa y envíanos tu pedido. Tu foto no se sube a ningún servidor.</p>
+
+        <div class="editor">
+          <div class="editor__vista">
+            <canvas id="lienzoTaza" width="1000" height="940" role="img" aria-label="Vista previa de tu taza"></canvas>
+            <div class="editor__giro" role="group" aria-label="Lado de la taza">
+              <button type="button" data-giro="-0.55" aria-pressed="false">Izquierda</button>
+              <button type="button" data-giro="0" class="activo" aria-pressed="true">Frente</button>
+              <button type="button" data-giro="0.55" aria-pressed="false">Derecha</button>
+            </div>
+            <p class="ayuda">Vista referencial. Los colores y la ubicación final se confirman contigo.</p>
+          </div>
+
+          <form class="editor__form" id="formTaza">
+            <fieldset>
+              <legend>Tu foto o imagen</legend>
+              <label class="subir" id="zonaSubir">
+                <input type="file" id="entradaFoto" accept="image/*">
+                <svg aria-hidden="true"><use href="#i-foto"/></svg>
+                <span id="textoSubir">Subir foto desde tu dispositivo</span>
+              </label>
+              <p class="error" id="errorFoto" role="alert"></p>
+              <div class="ajustes" id="ajustesFoto" hidden>
+                <label>Acercar<input type="range" id="zoom" min="1" max="3" step="0.05" value="1"></label>
+                <label>Mover a los lados<input type="range" id="posX" min="-1" max="1" step="0.05" value="0"></label>
+                <label>Mover arriba o abajo<input type="range" id="posY" min="-1" max="1" step="0.05" value="0"></label>
+                <button type="button" class="enlace" id="quitarFoto">Quitar foto</button>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Estilo de diseño</legend>
+              <div class="estilos" id="listaEstilos"></div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Tu texto</legend>
+              <label class="campo">Nombre o frase principal
+                <input type="text" id="texto" maxlength="28" placeholder="Ej: Mateo">
+              </label>
+              <label class="campo">Segunda línea (opcional)
+                <input type="text" id="frase" maxlength="40" placeholder="Ej: ¡Feliz cumpleaños!">
+              </label>
+              <label class="campo" id="campoNumero" hidden>Número de camiseta
+                <input type="text" id="numero" maxlength="2" inputmode="numeric" placeholder="10">
+              </label>
+              <label class="campo">Tipo de letra
+                <select id="letra">
+                  <option value="manuscrita">Manuscrita</option>
+                  <option value="redonda">Redondeada</option>
+                  <option value="fuerte">Gruesa y alta</option>
+                </select>
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Colores</legend>
+              <p class="etiqueta-color">Fondo del diseño: <b id="nombreFondo"></b></p>
+              <div class="colores" id="colorFondo"></div>
+              <p class="etiqueta-color">Texto: <b id="nombreTexto"></b></p>
+              <div class="colores" id="colorTexto"></div>
+              <p class="etiqueta-color">Asa e interior: <b id="nombreTaza"></b></p>
+              <div class="colores" id="colorTaza"></div>
+              <p class="ayuda">El color de asa e interior depende del stock.</p>
+            </fieldset>
+
+            <fieldset>
+              <legend>Datos del pedido</legend>
+              <div class="dos">
+                <label class="campo">Cantidad
+                  <input type="number" id="cantidad" min="1" max="999" value="1" inputmode="numeric">
+                </label>
+                <label class="campo">Ocasión
+                  <select id="ocasion">
+                    <option value="">Sin especificar</option>
+                    <option>Cumpleaños</option>
+                    <option>Aniversario</option>
+                    <option>San Valentín</option>
+                    <option>Amistad</option>
+                    <option>Evento o empresa</option>
+                    <option>Otra</option>
+                  </select>
+                </label>
+              </div>
+              <label class="campo">Indicaciones adicionales (opcional)
+                <textarea id="notas" rows="2" maxlength="300" placeholder="Ej: quiero agregar otra foto, la necesito para el sábado..."></textarea>
+              </label>
+              <p class="precio-pedido" id="precioPedido" role="status"></p>
+            </fieldset>
+
+            <div class="envio">
+              <a class="boton boton--wa boton--grande boton--ancho" id="enviarDiseno" href="#contacto" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Enviar pedido por WhatsApp</a>
+              <p class="aviso" id="avisoFoto" hidden>WhatsApp no adjunta la foto automáticamente. Cuando se abra el chat, envíanos tu foto como documento o en calidad HD.</p>
+              <div class="botones botones--mitad">
+                <button class="boton boton--borde" type="button" id="agregarDiseno">Agregar al carrito</button>
+                <button class="boton boton--borde" type="button" id="descargarVista">Descargar vista previa</button>
+                <button class="boton boton--borde" type="button" id="compartirDiseno" hidden>Compartir foto y diseño</button>
+                <button class="boton boton--borde" type="button" id="copiarMensaje">Copiar mensaje</button>
+              </div>
+              <details>
+                <summary>Ver el mensaje que se enviará</summary>
+                <pre id="mensajePedido"></pre>
+              </details>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CÓMO COMPRAR ============ -->
+    <section class="seccion" id="como-comprar">
+      <div class="contenedor">
+        <h2>Cómo comprar</h2>
+        <ol class="pasos">
+          <li><h3>Escoge tu diseño</h3><p>Mira el catálogo o piensa en tu propia idea.</p></li>
+          <li><h3>Personaliza tu taza</h3><p>Agrega tu foto, nombre, frase y colores.</p></li>
+          <li><h3>Envía tu pedido por WhatsApp</h3><p>El mensaje sale listo. Si tienes fotos, adjúntalas en el chat.</p></li>
+          <li><h3>Confirma los detalles</h3><p>Revisamos contigo el diseño, el precio, el pago, el envío y la fecha.</p></li>
+          <li><h3>Recibe tu producto</h3><p>Disfruta tu taza o sorprende a alguien especial.</p></li>
+        </ol>
+        <div class="botones botones--centro">
+          <a class="boton boton--oscuro boton--grande" href="#personaliza">Empezar mi diseño</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTO ============ -->
+    <section class="contacto" id="contacto">
+      <div class="contenedor contacto__rejilla">
+        <div>
+          <h2>¿Tienes una idea? Escríbenos</h2>
+          <p>Cuéntanos qué taza imaginas y te ayudamos a diseñarla.</p>
+          <div class="botones">
+            <a class="boton boton--wa boton--grande" data-wa="Hola DEGY CUP, quiero información sobre sus tazas personalizadas." href="#contacto" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
+          </div>
+        </div>
+        <ul class="datos">
+          <li><svg aria-hidden="true"><use href="#i-wa"/></svg><div><span>WhatsApp para pedidos</span><a data-wa="Hola DEGY CUP, quiero hacer un pedido." data-numero href="#contacto" target="_blank" rel="noopener">0998222519</a></div></li>
+          <li><svg aria-hidden="true"><use href="#i-tiktok"/></svg><div><span>TikTok</span><a id="enlaceTiktok" href="https://www.tiktok.com/@degy_cup" target="_blank" rel="noopener">@degy_cup</a></div></li>
+          <li id="filaInstagram" hidden><svg aria-hidden="true"><use href="#i-foto"/></svg><div><span>Instagram</span><a id="enlaceInstagram" target="_blank" rel="noopener"></a></div></li>
+          <li><svg aria-hidden="true"><use href="#i-lugar"/></svg><div><span>Ubicación</span><b>Ecuador</b></div></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <img src="imagenes/logo.svg" alt="Logo DEGY CUP" width="72" height="72" loading="lazy">
+      <p>Tazas personalizadas a tu gusto. Regalos únicos para cualquier ocasión.</p>
+      <p class="pie__legal">© <span id="anio">2026</span> DEGY CUP, Ecuador</p>
+    </div>
+  </footer>
+
+  <!-- Barra rápida (solo en celulares) -->
+  <nav class="barra-movil" aria-label="Accesos rápidos">
+    <a href="#catalogo"><svg><use href="#i-rejilla"/></svg>Catálogo</a>
+    <a href="#personaliza"><svg><use href="#i-lapiz"/></svg>Personalizar</a>
+    <a class="barra-movil__wa" data-wa="Hola DEGY CUP, quiero pedir una taza personalizada." href="#contacto" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+  </nav>
+
+  <!-- Botón flotante (computadoras y tablets) -->
+  <a class="flotante" data-wa="Hola DEGY CUP, quiero pedir una taza personalizada." href="#contacto" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+  <!-- ============ VENTANA DE DETALLE DEL PRODUCTO ============ -->
+  <dialog class="detalle" id="detalle" aria-labelledby="detalleNombre">
+    <button class="icono-boton cerrar" type="button" data-cerrar aria-label="Cerrar"><svg><use href="#i-cerrar"/></svg></button>
+    <div class="detalle__rejilla">
+      <div>
+        <button type="button" class="detalle__foto" id="detalleZoom" aria-label="Acercar o alejar la imagen">
+          <img id="detalleImagen" src="imagenes/logo.svg" alt="">
+        </button>
+        <p class="ayuda">Toca la imagen para acercarla.</p>
+        <div class="miniaturas" id="miniaturas"></div>
+      </div>
+      <div class="detalle__info">
+        <p class="detalle__categoria" id="detalleCategoria"></p>
+        <h2 id="detalleNombre"></h2>
+        <p class="detalle__precio" id="detallePrecio"></p>
+        <p id="detalleDescripcion"></p>
+        <p class="aviso" id="detalleAviso">Diseño de ejemplo: la imagen es referencial.</p>
+        <a class="boton boton--wa boton--grande boton--ancho" id="detallePedir" href="#contacto" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Pedir por WhatsApp</a>
+        <button class="boton boton--oscuro boton--ancho" type="button" id="detalleAgregar">Agregar al carrito</button>
+        <div class="botones botones--mitad">
+          <button class="boton boton--borde" type="button" id="detallePersonalizar">Personalizar este estilo</button>
+          <a class="boton boton--borde" id="detalleConsultar" href="#contacto" target="_blank" rel="noopener">Consultar</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============ CARRITO ============ -->
+  <dialog class="carrito" id="carrito" aria-labelledby="tituloCarrito">
+    <div class="carrito__cabeza">
+      <h2 id="tituloCarrito">Tu carrito</h2>
+      <button class="icono-boton" type="button" data-cerrar aria-label="Cerrar carrito"><svg><use href="#i-cerrar"/></svg></button>
+    </div>
+    <div class="carrito__cuerpo">
+      <div id="carritoVacio" class="vacio">
+        <h3>Tu carrito está vacío</h3>
+        <p>Agrega un diseño del catálogo o crea el tuyo.</p>
+        <button class="boton boton--oscuro" type="button" data-cerrar data-ir="#catalogo">Ver catálogo</button>
+      </div>
+      <ul id="carritoLista"></ul>
+    </div>
+    <div class="carrito__pie" id="carritoPie">
+      <div class="dos">
+        <label class="campo">Tu nombre<input type="text" id="clienteNombre" maxlength="60" autocomplete="name"></label>
+        <label class="campo">Tu ciudad<input type="text" id="clienteCiudad" maxlength="60" autocomplete="address-level2"></label>
+      </div>
+      <p class="carrito__total">Subtotal <strong id="carritoTotal"></strong></p>
+      <p class="ayuda" id="carritoNota"></p>
+      <a class="boton boton--wa boton--grande boton--ancho" id="enviarCarrito" href="#contacto" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Enviar pedido por WhatsApp</a>
+      <button class="enlace" type="button" id="vaciarCarrito">Vaciar carrito</button>
+    </div>
+  </dialog>
+
+  <div class="avisos" id="avisos" role="status" aria-live="polite"></div>
+
+  <noscript><p class="sin-js">Activa JavaScript para ver el catálogo, o escríbenos al WhatsApp 0998222519.</p></noscript>
+
+  <!-- ============ ICONOS ============ -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-carrito" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2M9.5 20.5h.01M17.5 20.5h.01"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-cerrar" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-buscar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14zm5 12l4.5 4.5"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M3 21l1.4-4.6A9 9 0 1 1 7.8 19.7z"/><path fill="currentColor" d="M8.6 7.6c.3-.4.9-.5 1.2 0l1 2.1c.1.3-.5 1-.8 1.3.8 1.6 2 2.7 3.6 3.4.3-.3.8-1.1 1.1-1l2 1c.3.2.2 1.2-.4 1.8-.7.7-1.700.9-2.800.6-3.3-.9-5.700-3.500-6.300-5.600-.4-1.500.5-2.8 1.4-3.6z"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M14 3v12a4.5 4.5 0 1 1-4.5-4.5M14 3c.4 3 2.500 5 5.500 5.200"/></symbol>
+    <symbol id="i-lugar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.500a7 7 0 0 1 14 0C19 14.800 12 21 12 21zm0-9a2.500 2.500 0 1 0 0-5a2.500 2.500 0 0 0 0 5z"/></symbol>
+    <symbol id="i-foto" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.500 9h.01"/></symbol>
+    <symbol id="i-rejilla" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+    <symbol id="i-lapiz" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 20l1-4L16.500 4.500a2.100 2.100 0 0 1 3 3L8 19zM14 7l3 3"/></symbol>
+    <symbol id="i-mas" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+  </svg>
+
+  <!-- Datos que puedes editar -->
+  <script src="datos/config.js"></script>
+  <script src="datos/productos.js"></script>
+  <script src="datos/promociones.js"></script>
+  <!-- Funcionamiento de la página -->
+  <script src="taza.js"></script>
+  <script src="script.js"></script>
+  <script src="personalizador.js"></script>
+</body>
+</html>
